@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Checker</title>
+    <style>
+        * {
+            font-family: Cambria, sans-serif;
+            box-sizing: border-box;
+            font-size: 2.5vw;
+        }
+        body {
+            background-color: #f4f7fa;
+            margin: 0;
+            text-align: center;
+            padding: 15px;
+        }
+        h1 {
+            background-color: #2b4c7e;
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 2.5vw;
+        }
+        .menu {
+            margin-top: 15px;
+        }
+        .menu button {
+            padding: 8px 16px;
+            font-size: 2.5vw;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4a90e2;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .menu button:hover {
+            background-color: #357abd;
+        }
+        section {
+            margin-top: 20px;
+            padding: 15px;
+            width: 50%;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+            display: none;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        section h2 {
+            font-size: 2.5vw;
+            margin-bottom: 10px;
+        }
+        input[type="text"] {
+            font-size: 2.5vw;
+            padding: 6px;
+            margin-top: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            outline: none;
+            width: 65%;
+        }
+        input[type="text"]:focus {
+            border-color: #4a90e2;
+        }
+        input[type="submit"] {
+            font-size: 2.5vw;
+            padding: 6px 15px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 4px;
+            background-color: #2b4c7e;
+            color: white;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #1e355a;
+        }
+        p {
+            font-weight: bold;
+            color: #333;
+            margin-top: 8px;
+            font-size: 2.5vw;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Text Checker</h1>
+
+    <div class="menu">
+        <button onclick="showSection('palindrome')">Palindrome</button>
+        <button onclick="showSection('sort')">Sort Name</button>
+        <button onclick="showSection('anagram')">Anagram</button>
+    </div>
+
+    <section id="palindrome">
+        <h2>Palindrome Checker</h2>
+        <form onsubmit="checkPalindrome()">
+            <input type="text" id="palStr" placeholder="Enter your string" />
+            <br><br>
+            <input type="submit" value="Check" />
+        </form>
+        <p id="palMsg"></p>
+    </section>
+
+    <section id="sort">
+        <h2>Sort My Name</h2>
+        <form onsubmit="sortName()">
+            <input type="text" id="nameStr" placeholder="Enter your name" />
+            <br><br>
+            <input type="submit" value="Sort" />
+        </form>
+        <p id="nameMsg"></p>
+    </section>
+
+    <section id="anagram">
+        <h2>Anagram Checker</h2>
+        <form onsubmit="checkAnagram()">
+            <input type="text" id="anaStr1" placeholder="Enter first string" />
+            <br><br>
+            <input type="text" id="anaStr2" placeholder="Enter second string" />
+            <br><br>
+            <input type="submit" value="Check" />
+        </form>
+        <p id="anaMsg"></p>
+    </section>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll("section").forEach(sec => sec.style.display = "none");
+            document.getElementById(id).style.display = "block";
+        }
+
+        function checkPalindrome() {
+            event.preventDefault();
+            let str = document.getElementById("palStr");
+            let msg = document.getElementById("palMsg");
+
+            if (str.value.trim() === "") {
+                alert("Please enter a string");
+                msg.innerHTML = "";
+                str.focus();
+                return;
+            }
+
+            let org = str.value;
+            let rev = org.split("").reverse().join("");
+
+            msg.innerHTML = (org === rev) 
+                ? "✅ Yes, it's a palindrome" 
+                : "❌ No, it's not a palindrome";
+        }
+
+        function sortName() {
+            event.preventDefault();
+            let name = document.getElementById("nameStr");
+            let msg = document.getElementById("nameMsg");
+
+            if (name.value.trim() === "") {
+                alert("Please enter your name");
+                msg.innerHTML = "";
+                name.focus();
+                return;
+            }
+
+            let sorted = name.value.split("").sort().join("");
+            msg.innerHTML = "Sorted Name: " + sorted;
+        }
+
+        function checkAnagram() {
+            event.preventDefault();
+            let str1 = document.getElementById("anaStr1");
+            let str2 = document.getElementById("anaStr2");
+            let msg = document.getElementById("anaMsg");
+
+            msg.innerHTML = "";
+
+            if (str1.value.trim() === "") {
+                alert("Please enter the first string");
+                str1.focus();
+                return;
+            }
+
+            if (str2.value.trim() === "") {
+                alert("Please enter the second string");
+                str2.focus();
+                return;
+            }
+
+            let format = s => s.replace(/\s+/g, "").toLowerCase().split("").sort().join("");
+
+            msg.innerHTML = (format(str1.value) === format(str2.value)) 
+                ? "✅ Yes, they are anagrams" 
+                : "❌ No, they are not anagrams";
+        }
+    </script>
+</body>
+</html>
